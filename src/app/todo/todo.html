@@ -1,0 +1,16 @@
+<h2>NgRx Todo List</h2>
+
+<input [(ngModel)]="text" placeholder="Todo" />
+<button (click)="add()">Add</button>
+
+<hr />
+
+<ul>
+  <li *ngFor="let todo of todos$ | async; let i = index">
+    {{ todo }}
+
+    <button (click)="update(i, todo)">Update</button>
+
+    <button (click)="remove(i)">Delete</button>
+  </li>
+</ul>
